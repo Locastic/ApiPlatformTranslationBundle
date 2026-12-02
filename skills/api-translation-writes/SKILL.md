@@ -14,14 +14,14 @@ project, for example `/api/articles`.
 
 ## Payload shape
 
-`translations` is an object keyed by locale. Each entry repeats its `locale`
-field:
+`translations` is an object keyed by locale. The key sets the locale of each
+entry, so an entry needs no `locale` field. If an entry has one, the key wins:
 
 ```json
 {
     "translations": {
-        "en": {"title": "Cat", "locale": "en"},
-        "de": {"title": "Katze", "locale": "de"}
+        "en": {"title": "Cat"},
+        "de": {"title": "Katze"}
     }
 }
 ```
@@ -38,7 +38,7 @@ field:
 POST /articles
 Content-Type: application/ld+json
 
-{"translations": {"en": {"title": "Cat", "locale": "en"}, "de": {"title": "Katze", "locale": "de"}}}
+{"translations": {"en": {"title": "Cat"}, "de": {"title": "Katze"}}}
 ```
 
 ## Edit some locales: PATCH (recommended)
@@ -50,7 +50,7 @@ needs no `id`.
 PATCH /articles/1
 Content-Type: application/merge-patch+json
 
-{"translations": {"de": {"title": "Kater", "locale": "de"}}}
+{"translations": {"de": {"title": "Kater"}}}
 ```
 
 - A locale that the resource does not have yet is created.
@@ -59,13 +59,14 @@ Content-Type: application/merge-patch+json
 ## Replace all: PUT
 
 PUT is a full replace. The bundle removes every locale that is not in the
-payload. Send the `id` of each existing translation:
+payload. It matches the other locales to their rows, so the rows keep their
+ids, and the payload needs no `id`:
 
 ```http
 PUT /articles/1
 Content-Type: application/ld+json
 
-{"translations": {"en": {"id": 2, "title": "Cat", "locale": "en"}, "de": {"id": 3, "title": "Kater", "locale": "de"}}}
+{"translations": {"en": {"title": "Cat"}, "de": {"title": "Kater"}}}
 ```
 
 PUT works only when API Platform's `standard_put` is off for the operation:

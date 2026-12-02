@@ -6,6 +6,12 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+- The README, the Context7 rules and the agent skills no longer ask for a
+  `locale` field in each translation entry or for translation `id`s in `PUT`
+  payloads. The map key sets the locale, and `PUT` and `PATCH` match rows by
+  locale, as they do since 2.0.0 (#81)
+
 ## [2.4.0] - 2026-12-02
 
 ### Added

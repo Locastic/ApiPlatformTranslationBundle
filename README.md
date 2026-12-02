@@ -285,8 +285,8 @@ response contains the single-locale virtual fields plus the full collection:
 
 ### Create a resource with translations (POST)
 
-Submit `translations` as an object keyed by locale; each entry must repeat its
-`locale` field:
+Submit `translations` as an object keyed by locale. The key sets the locale of
+each entry, so an entry needs no `locale` field (if it has one, the key wins):
 
 ```json
 {
@@ -294,13 +294,11 @@ Submit `translations` as an object keyed by locale; each entry must repeat its
     "translations": {
         "en": {
             "title": "test",
-            "content": "test",
-            "locale": "en"
+            "content": "test"
         },
         "de": {
             "title": "test de",
-            "content": "test de",
-            "locale": "de"
+            "content": "test de"
         }
     }
 }
@@ -320,8 +318,7 @@ Content-Type: application/merge-patch+json
 {
     "translations": {
         "de": {
-            "title": "test edit de",
-            "locale": "de"
+            "title": "test edit de"
         }
     }
 }
@@ -333,24 +330,21 @@ Here the `de` title is updated while the `en` translation is left as is.
 
 `PUT` is a full replace: locales absent from the payload are removed. It
 requires `standard_put` to be disabled (see the editing notes under
-[Implementation](#implementation) above). Send the `id` of each
-existing translation so it is updated instead of replaced:
+[Implementation](#implementation) above). Existing translations are
+matched by locale and updated in place, so they keep their ids without an `id`
+in the payload:
 
 ```json
 {
     "datetime": "2017-10-10T00:00:00+02:00",
     "translations": {
         "de": {
-          "id": 3,
-          "title": "test edit de",
-          "content": "test edit de",
-          "locale": "de"
+            "title": "test edit de",
+            "content": "test edit de"
         },
         "en": {
-          "id": 2,
-          "title": "test edit",
-          "content": "test edit",
-          "locale": "en"
+            "title": "test edit",
+            "content": "test edit"
         }
     }
 }
