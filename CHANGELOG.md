@@ -6,6 +6,13 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+- Instructions and four skills for coding agents, installed by
+  [Symfony AI Mate](https://symfony.com/doc/current/ai/components/mate.html)
+  (`vendor/bin/mate discover`): create a translatable resource, search and
+  sort by translated fields, write translations over HTTP, and use a DTO as
+  the API resource. The bundle does not require Mate
+
 ## [2.3.0] - 2026-11-18
 
 ### Changed
