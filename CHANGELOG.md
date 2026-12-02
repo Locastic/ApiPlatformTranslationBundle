@@ -6,12 +6,14 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-12-02
+
 ### Added
 - Instructions and four skills for coding agents, installed by
   [Symfony AI Mate](https://symfony.com/doc/current/ai/components/mate.html)
   (`vendor/bin/mate discover`): create a translatable resource, search and
   sort by translated fields, write translations over HTTP, and use a DTO as
-  the API resource. The bundle does not require Mate
+  the API resource. The bundle does not require Mate (#97)
 
 ## [2.3.0] - 2026-11-18
 
@@ -133,7 +135,8 @@ See [UPGRADE-2.0.md](UPGRADE-2.0.md) for upgrade instructions.
 Older releases are documented on the
 [releases page](https://github.com/Locastic/ApiPlatformTranslationBundle/releases).
 
-[Unreleased]: https://github.com/Locastic/ApiPlatformTranslationBundle/compare/v2.3.0...HEAD
+[Unreleased]: https://github.com/Locastic/ApiPlatformTranslationBundle/compare/v2.4.0...HEAD
+[2.4.0]: https://github.com/Locastic/ApiPlatformTranslationBundle/compare/v2.3.0...v2.4.0
 [2.3.0]: https://github.com/Locastic/ApiPlatformTranslationBundle/compare/v2.2.0...v2.3.0
 [2.2.0]: https://github.com/Locastic/ApiPlatformTranslationBundle/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/Locastic/ApiPlatformTranslationBundle/compare/v2.0.1...v2.1.0
