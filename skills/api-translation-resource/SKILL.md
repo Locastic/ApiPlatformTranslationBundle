@@ -240,7 +240,7 @@ the project, for example `/api/articles`.
    POST /articles
    Content-Type: application/ld+json
 
-   {"translations": {"en": {"title": "Cat", "locale": "en"}, "de": {"title": "Katze", "locale": "de"}}}
+   {"translations": {"en": {"title": "Cat"}, "de": {"title": "Katze"}}}
    ```
 
    The response must contain both entries under `translations`, each with an
@@ -260,7 +260,7 @@ the project, for example `/api/articles`.
    PATCH /articles/{id}
    Content-Type: application/merge-patch+json
 
-   {"translations": {"de": {"title": "Kater", "locale": "de"}}}
+   {"translations": {"de": {"title": "Kater"}}}
    ```
 
    The `de` translation must keep its `id`, and the `en` translation must stay
