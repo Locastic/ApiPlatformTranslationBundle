@@ -438,6 +438,23 @@ child service of the abstract parent
 `locastic_api_platform_translation.doctrine.orm.filter.translation_order`,
 pass `$properties`, and tag it `api_platform.filter`.
 
+Coding agents:
+--------------
+The bundle ships instructions and skills for coding agents through
+[Symfony AI Mate](https://symfony.com/doc/current/ai/components/mate.html).
+In a project that uses Mate, `vendor/bin/mate discover` adds the bundle's
+rules to the agent instructions (`mate/AGENT_INSTRUCTIONS.md`) and installs
+four skills:
+
+- `mate-api-translation-resource`: create a translatable entity, or add a
+  translated field.
+- `mate-api-translation-filters`: search and sort by translated fields.
+- `mate-api-translation-writes`: send translations with POST, PATCH and PUT.
+- `mate-api-translation-dto`: use a DTO class as the API resource.
+
+The bundle does not require Mate. The same files are in the package:
+`INSTRUCTIONS.md` and the `skills/` directory.
+
 ## Contribution
 
 If you have an idea on how to improve this bundle, feel free to contribute. If you have problems or you found some bugs, please open an issue.

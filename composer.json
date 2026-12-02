@@ -45,6 +45,9 @@
     "api-platform/core": "^3.4 || ^4.0 || ^5.0",
     "symfony/http-client": "^6.4 || ^7.0 || ^8.0"
   },
+  "suggest": {
+    "symfony/ai-mate": "Installs this bundle's agent instructions and skills for coding agents"
+  },
   "prefer-stable": true,
   "autoload": {
     "psr-4": {
@@ -59,6 +62,10 @@
   "extra": {
     "branch-alias": {
       "dev-master": "2.x-dev"
+    },
+    "ai-mate": {
+      "instructions": "INSTRUCTIONS.md",
+      "skills": ["skills"]
     }
   },
   "config": {
