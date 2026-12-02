@@ -6,11 +6,13 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.4.1] - 2026-12-02
+
 ### Changed
 - The README, the Context7 rules and the agent skills no longer ask for a
   `locale` field in each translation entry or for translation `id`s in `PUT`
   payloads. The map key sets the locale, and `PUT` and `PATCH` match rows by
-  locale, as they do since 2.0.0 (#81)
+  locale, as they do since 2.0.0 (#81) (#99)
 
 ## [2.4.0] - 2026-12-02
 
@@ -141,7 +143,8 @@ See [UPGRADE-2.0.md](UPGRADE-2.0.md) for upgrade instructions.
 Older releases are documented on the
 [releases page](https://github.com/Locastic/ApiPlatformTranslationBundle/releases).
 
-[Unreleased]: https://github.com/Locastic/ApiPlatformTranslationBundle/compare/v2.4.0...HEAD
+[Unreleased]: https://github.com/Locastic/ApiPlatformTranslationBundle/compare/v2.4.1...HEAD
+[2.4.1]: https://github.com/Locastic/ApiPlatformTranslationBundle/compare/v2.4.0...v2.4.1
 [2.4.0]: https://github.com/Locastic/ApiPlatformTranslationBundle/compare/v2.3.0...v2.4.0
 [2.3.0]: https://github.com/Locastic/ApiPlatformTranslationBundle/compare/v2.2.0...v2.3.0
 [2.2.0]: https://github.com/Locastic/ApiPlatformTranslationBundle/compare/v2.1.0...v2.2.0
